@@ -496,17 +496,7 @@
     }
     if (t.id === "clearSaved") {
       localStorage.removeItem("qafsha.v1");
-      var dockEl = $(".dock"), lastY = 0;
-  if (dockEl) {
-    window.addEventListener("scroll", function () {
-      var y = window.scrollY || 0;
-      if (y > 90 && y > lastY) dockEl.classList.add("is-hidden");
-      else dockEl.classList.remove("is-hidden");
-      lastY = y;
-    }, { passive: true });
-  }
-
-  renderSaved();
+      renderSaved();
       toast("المحفوظات اتمسحت");
       return;
     }
@@ -595,6 +585,17 @@
     descEl.addEventListener("keydown", function (e) {
       if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); generate(); }
     });
+  }
+
+  /* الدوك بيختفي وانت بتنزل، وبيرجع وانت طالع */
+  var dockEl = $(".dock"), lastY = 0;
+  if (dockEl) {
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY || 0;
+      if (y > 90 && y > lastY) dockEl.classList.add("is-hidden");
+      else dockEl.classList.remove("is-hidden");
+      lastY = y;
+    }, { passive: true });
   }
 
   renderSaved();
