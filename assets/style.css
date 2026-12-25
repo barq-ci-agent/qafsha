@@ -124,7 +124,7 @@ textarea:focus{
 .micro{margin:10px 0 0;font-size:11.5px;color:var(--ink3);text-align:center}
 
 /* ---------- results ---------- */
-.results{margin-top:24px;animation:rise .45s cubic-bezier(.2,.8,.25,1) both}
+.results{margin-top:24px;scroll-margin-top:14px;animation:rise .45s cubic-bezier(.2,.8,.25,1) both}
 @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .block{
   background:var(--paper);border:1px solid var(--line);border-radius:var(--r-lg);
@@ -226,7 +226,7 @@ textarea:focus{
 }
 .dockbtn{
   display:flex;flex-direction:column;align-items:center;gap:2px;
-  padding:8px 18px;border-radius:999px;color:var(--ink3);
+  padding:7px 16px;border-radius:999px;color:var(--ink3);
   transition:background .18s,color .18s,transform .18s;
 }
 .dockbtn svg{width:21px;height:21px;fill:currentColor;transition:transform .18s}
