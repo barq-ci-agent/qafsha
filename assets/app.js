@@ -92,7 +92,7 @@
 
     /* ---- رومانسي ---- */
     { t: "جبت {audL} {thing}… والوش اتغير من أول نظرة 😍", tone: "love", aud: 1 },
-    { t: "في حاجات بتقول بحبك من غير كلام… {thing} واحدة منها ❤️", tone: "love" },
+    { t: "في حاجات بتقول بحبك من غير كلام… و{thing} أولها ❤️", tone: "love" },
     { t: "مش عايزين كلام كتير… عايزين حاجة تفتكرك بيها 🤍", tone: "love" },
     { t: "أحلى هدية مش أغلى حاجة… أحلى هدية اللي بتفكرها بيك ✨", tone: "love" },
     { t: "حاجة صغيرة… بس اللي جواها كبير أوي 🤍", tone: "love" },
@@ -119,7 +119,7 @@
     { t: "الهدية بتوصل رسالة أحلى من أي كلام 📩", tone: "love", cat: "gifts" },
     { t: "الهدية اللي بتفضل في الدماغ… مش اللي بتتكلف أكتر 🎁", tone: "funny", cat: "gifts" },
     { t: "بتدور على حاجة تقول «افتكرتك»؟ خلصت الحيرة 🎁", tone: "love", cat: "gifts" },
-    { t: "هدية بتفصيل على مزاجك… ومش هتلاقي زيها 🎁", tone: "lux", cat: "gifts" },
+    { t: "هدية بتفصيل على مزاجك… ومش هتلاقي {ziy} 🎁", tone: "lux", cat: "gifts" },
 
     /* ---- ملابس ---- */
     { t: "لو لبست {thing} مرة… الأوتفيت بيتغير ١٨٠ درجة 🔥", tone: "fan", cat: "clothing" },
@@ -342,7 +342,8 @@
   }
 
   function makeCaptions(ctx, tags, plat) {
-    var tagLine = tags.map(function (t) { return t.tag; }).join(" ");
+    var ltr = function (t) { return /[A-Za-z]/.test(t) ? "\u200E" + t : t; };
+    var tagLine = tags.map(function (t) { return ltr(t.tag); }).join(" ");
     var l1 = fill(rnd(OPENERS), ctx);
     var l2 = ctx.custom ? "التفصيل على مزاجك، والاسم بيتكتب زي ما تحب 🤍" : rnd(LINE2);
     var cta = rnd(CTA);
@@ -350,7 +351,7 @@
 
     var f1 = fill(rnd(FB_OPEN), ctx);
     var f2 = ctx.occ ? "خليها في " + ctx.occ + "، وهتفرق أكتر 🎁" : "حاجة بسيطة بتفضل في الدماغ 🤍";
-    var fbTags = tags.slice(0, 3).map(function (t) { return t.tag; }).join(" ");
+    var fbTags = tags.slice(0, 3).map(function (t) { return ltr(t.tag); }).join(" ");
     var facebook = f1 + "\n" + f2 + "\n" + rnd(FB_Q) + "\n" + fbTags;
 
     return { tiktok: tiktok, facebook: facebook };
@@ -448,7 +449,8 @@
     var tl = $("#tagList");
     var label = { reach: "ريتش", eg: "مصر", niche: "تخصص" };
     tl.innerHTML = d.tags.map(function (t) {
-      return '<button class="tag" data-tier="' + t.tier + '" data-copy-tag="' + esc(t.tag) + '"><b>' + esc(t.tag) + '</b><small>' + label[t.tier] + '</small></button>';
+      var latin = /[A-Za-z]/.test(t.tag);
+      return '<button class="tag" data-tier="' + t.tier + '" data-copy-tag="' + esc(t.tag) + '"><b' + (latin ? ' class="ltr"' : '') + '>' + esc(t.tag) + '</b><small>' + label[t.tier] + '</small></button>';
     }).join("");
 
     var cl = $("#capList");
@@ -494,7 +496,17 @@
     }
     if (t.id === "clearSaved") {
       localStorage.removeItem("qafsha.v1");
-      renderSaved();
+      var dockEl = $(".dock"), lastY = 0;
+  if (dockEl) {
+    window.addEventListener("scroll", function () {
+      var y = window.scrollY || 0;
+      if (y > 90 && y > lastY) dockEl.classList.add("is-hidden");
+      else dockEl.classList.remove("is-hidden");
+      lastY = y;
+    }, { passive: true });
+  }
+
+  renderSaved();
       toast("المحفوظات اتمسحت");
       return;
     }
