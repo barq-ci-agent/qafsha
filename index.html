@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>قفشة — هوكات وهاشتاجات</title>
+<meta name="description" content="اكتب وصف صورة أو فيديو، وطلّع ٥ هوكات مصرية وخطّافة، أقوى ٥ هاشتاجات، ووصف جاهز لتيك توك وفيسبوك.">
+<meta name="theme-color" content="#FBF3E7">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='30' fill='%23171310'/%3E%3Ctext x='50' y='72' font-size='62' text-anchor='middle' fill='%23FF6B45' font-family='sans-serif'%3E%D9%82%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<div class="blobs" aria-hidden="true">
+  <span class="b1"></span><span class="b2"></span><span class="b3"></span>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark">ق</span>
+    <div class="btxt">
+      <h1>قفشة</h1>
+      <p>وصف صغير… وقفشة تخطف العين</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ====== صيد ====== -->
+  <section class="view is-on" id="view-gen">
+    <div class="card composer">
+      <label class="flabel" for="desc">اكتب وصف الصورة أو الفيديو</label>
+      <div class="tawrap">
+        <textarea id="desc" rows="4" maxlength="400" placeholder="مثال: دلاية فضة مكتوب عليها اسم، هدية عيد ميلاد للحبيبة، شكلها ناعم وفيها لون ذهبي"></textarea>
+        <span class="count" id="count">٠ / ٤٠٠</span>
+      </div>
+
+      <div class="group">
+        <span class="glabel">النوع</span>
+        <div class="chips" id="catChips" role="group" aria-label="نوع المحتوى">
+          <button class="chip is-on" data-v="auto">تلقائي</button>
+          <button class="chip" data-v="gifts">هدايا</button>
+          <button class="chip" data-v="clothing">ملابس</button>
+          <button class="chip" data-v="couples">كابلز</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="glabel">النبرة</span>
+        <div class="chips" id="toneChips" role="group" aria-label="نبرة الهوك">
+          <button class="chip is-on" data-v="mix">خلطة</button>
+          <button class="chip" data-v="funny">رخمة</button>
+          <button class="chip" data-v="love">رومانسي</button>
+          <button class="chip" data-v="lux">فخم</button>
+        </div>
+      </div>
+
+      <div class="group">
+        <span class="glabel">المنصة</span>
+        <div class="chips" id="platChips" role="group" aria-label="المنصة">
+          <button class="chip is-on" data-v="tiktok">تيك توك</button>
+          <button class="chip" data-v="facebook">فيسبوك</button>
+          <button class="chip" data-v="both">الاتنين</button>
+        </div>
+      </div>
+
+      <button class="cta" id="go">
+        <span class="ctatxt">اقفشلي</span>
+        <span class="ctaico" aria-hidden="true">✦</span>
+      </button>
+      <p class="micro">أو اضغط <kbd>Ctrl</kbd> + <kbd>Enter</kbd></p>
+    </div>
+
+    <div class="results" id="results" hidden>
+      <section class="block" aria-labelledby="h-hooks">
+        <div class="bhead">
+          <h2 id="h-hooks"><span class="dot d1"></span> ٥ هوكات</h2>
+          <button class="mini" data-copy="hooks">انسخ الخمسة</button>
+        </div>
+        <ol class="hooks" id="hookList"></ol>
+      </section>
+
+      <section class="block" aria-labelledby="h-tags">
+        <div class="bhead">
+          <h2 id="h-tags"><span class="dot d2"></span> أقوى ٥ هاشتاجات</h2>
+          <button class="mini" data-copy="tags">انسخهم</button>
+        </div>
+        <div class="tags" id="tagList"></div>
+        <p class="micro tagtip">واحد كبير للريتش + واحد مصري + تلاتة مخصوصين للفيديو. الرقم ده بيجيب نتيجة أكتر من عشر هاشتاجات عشوائية.</p>
+      </section>
+
+      <section class="block" aria-labelledby="h-caps">
+        <div class="bhead">
+          <h2 id="h-caps"><span class="dot d3"></span> وصف قصير</h2>
+          <button class="mini" data-copy="caps">انسخ الاتنين</button>
+        </div>
+        <div class="caps" id="capList"></div>
+      </section>
+
+      <div class="actions">
+        <button class="soft" id="again">قفشة تانية 🔁</button>
+        <button class="soft" id="copyAll">انسخ الكل 📋</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== أمثلة ====== -->
+  <section class="view" id="view-ex">
+    <h2 class="ptitle">جرّب على واحد من دول</h2>
+    <p class="psub">دوس على أي مثال، هيتملا لوحده ويطلعلك قفشة كاملة.</p>
+    <div class="exs" id="exList"></div>
+  </section>
+
+  <!-- ====== محفوظات ====== -->
+  <section class="view" id="view-saved">
+    <h2 class="ptitle">آخر قفشات</h2>
+    <p class="psub">محفوظة على جهازك، بترجع لها في أي وقت.</p>
+    <div class="exs" id="savedList"></div>
+    <button class="soft ghostbtn" id="clearSaved">امسح المحفوظات</button>
+  </section>
+</main>
+
+<nav class="dock" aria-label="تنقل">
+  <button class="dockbtn is-on" data-view="gen" aria-label="صيد">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4.5 13.2c-.4.6 0 1.3.7 1.3H11l-1 7.3c-.1.8.9 1.2 1.4.6L20 10.8c.4-.6 0-1.3-.7-1.3H13l1-6.8c.1-.8-.9-1.2-1-.7Z"/></svg>
+    <span>صيد</span>
+  </button>
+  <button class="dockbtn" data-view="ex" aria-label="أمثلة">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h5A1.5 1.5 0 0 1 12 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 4 18.5v-13Zm8 0A1.5 1.5 0 0 1 13.5 4h5A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-5A1.5 1.5 0 0 1 12 18.5v-13Z"/></svg>
+    <span>أمثلة</span>
+  </button>
+  <button class="dockbtn" data-view="saved" aria-label="محفوظات">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8A1.8 1.8 0 0 1 7.8 2h8.4A1.8 1.8 0 0 1 18 3.8V21c0 .8-.9 1.2-1.5.7L12 17.8 7.5 21.7C6.9 22.2 6 21.8 6 21V3.8Z"/></svg>
+    <span>محفوظات</span>
+  </button>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
