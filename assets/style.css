@@ -171,6 +171,7 @@ textarea:focus{
 }
 .tag:hover{transform:translateY(-2px);background:#E7F6F0}
 .tag b{font-weight:600}
+.tag b.ltr{direction:ltr;unicode-bidi:isolate;display:inline-block}
 .tag small{font-family:"IBM Plex Sans Arabic";font-size:10.5px;font-weight:500;opacity:.72}
 .tag[data-tier="reach"]{border-color:rgba(240,78,40,.4);background:#FFF2EC;color:#B83B1C}
 .tag[data-tier="eg"]{border-color:rgba(255,194,75,.6);background:#FFFAEC;color:#8A6100}
@@ -223,7 +224,9 @@ textarea:focus{
   border:1px solid rgba(255,255,255,.7);
   border-radius:999px 999px 999px 999px;
   box-shadow:0 18px 40px -18px rgba(23,19,16,.45),0 2px 6px rgba(23,19,16,.06);
+  transition:transform .28s cubic-bezier(.2,.8,.25,1),opacity .22s;
 }
+.dock.is-hidden{transform:translate(-50%,150%);opacity:0;pointer-events:none}
 .dockbtn{
   display:flex;flex-direction:column;align-items:center;gap:2px;
   padding:7px 16px;border-radius:999px;color:var(--ink3);
