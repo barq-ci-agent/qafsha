@@ -217,7 +217,11 @@
     var fem = bare ? FEM.indexOf(parts0(bare)) !== -1 : false;
 
     var alt = null;
-    var others = (PRODUCTS[cat] || []).filter(function (x) { return x !== prod; });
+    var others = (PRODUCTS[cat] || []).filter(function (x) {
+      if (x === prod) return false;
+      /* متبقاش كلمة جوه كلمة (طقم كابلز / كابلز) */
+      return norm(prod || "").indexOf(norm(x)) === -1 && norm(x).indexOf(norm(prod || "")) === -1;
+    });
     if (others.length) alt = "ال" + others[0].replace(/^ال/, "");
     if (!alt) alt = "الحاجة التانية";
 
@@ -323,6 +327,9 @@
       nichePool.unshift(ctx.bare.replace(/\s+/g, "_"));
     }
     if (ctx.cat === "gifts" && ctx.custom) nichePool.unshift("تفصيل_اسم");
+    if (nichePool.indexOf("دلاية_اسم") !== -1) {
+      nichePool = nichePool.filter(function (t) { return t !== "تفصيل_اسم"; });
+    }
 
     var niche = [];
     shuffle(nichePool).forEach(function (t) { if (niche.length < 3) niche.push(t); });
