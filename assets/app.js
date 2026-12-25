@@ -25,6 +25,7 @@
       .replace(/\s+/g, " ").trim();
   };
   var has = function (t, w) { return t.indexOf(norm(w)) !== -1; };
+  var parts0 = function (s) { return String(s).split(" ")[0]; };
 
   /* ================= القاموس ================= */
   var PRODUCTS = {
@@ -37,6 +38,7 @@
     kids: ["لعبة", "بيبي", "أطفال"]
   };
   var ORDER = ["couples", "gifts", "clothing", "tech", "beauty", "home", "kids"];
+  var FEM = ["هدية", "دلاية", "سلسلة", "ميدالية", "إسورة", "اسورة", "شوكولاتة", "محفظة", "سبحة", "مرآة", "بالونة", "بلوزة", "بدلة", "سماعة", "ساعة", "لمبة", "سجادة", "مراية", "لعبة", "ملابس", "استيكر"];
 
   var AUD = [
     { k: ["حبيبتي", "حبيبتك", "لحبيبتك", "حبيبتى"], nom: "حبيبتك" },
@@ -49,14 +51,14 @@
     { k: ["بابا", "أبويا", "ابويا"], nom: "باباك" },
     { k: ["أختي", "اختي"], nom: "أختك" },
     { k: ["أخويا", "اخويا"], nom: "أخوك" },
-    { k: ["ولادي", "ابني", "ابني"], nom: "ابنك" },
+    { k: ["ولادي", "ابني"], nom: "ابنك" },
     { k: ["بنتي"], nom: "بنتك" },
     { k: ["أطفال", "اطفال", "طفل"], nom: "طفلك" },
     { k: ["رجالي", "للرجالة"], nom: "الرجالة" },
     { k: ["حريمي", "بنات", "للبنات"], nom: "البنات" }
   ];
 
-  var COLORS = ["أسود", "اسود", "أبيض", "ابيض", "أحمر", "احمر", "بيج", "وردي", "بني", "كحلي", "ذهبي", "فضي", "رمادي", "أخضر", "اخضر", "أزرق", "ازرق", "سيمون", "موف"];
+  var COLORS = ["أسود", "اسود", "أبيض", "ابيض", "أحمر", "احمر", "بيج", "وردي", "بني", "كحلي", "ذهبي", "فضي", "رمادي", "أخضر", "اخضر", "أزرق", "ازرق", "موف"];
   var OCC = [
     { k: ["عيد ميلاد", "عيد الميلاد", "ميلاد"], d: "عيد الميلاد" },
     { k: ["عيد الحب", "فالنتين"], d: "عيد الحب" },
@@ -70,39 +72,40 @@
     { k: ["مولود", "بيبي شور"], d: "مولود جديد" }
   ];
 
+  /* ================= قوالب الهوكات ================= */
   var TEMPLATES = [
     /* ---- رخمة ---- */
-    { t: "لو {thing} مش عاجبتها… يبقى المشكلة مش فيك 😅", tone: "funny", aud: 1 },
-    { t: "{thing} دي هتخلي {audNom} تسألك: إنت جبتها منين؟ 🤨", tone: "funny", aud: 1 },
+    { t: "لو حد شاف {thing} ومش عاجبته… يبقى المشكلة مش فيك 😅", tone: "funny" },
+    { t: "أي حد يشوف {thing} هيسألك: إنت جبتها منين؟ 🤨", tone: "funny" },
     { t: "أنا مش بعمل إعلان… أنا بعمل مصلحة ليك 🤝", tone: "funny" },
-    { t: "اللي بيقول {thing} مالهاش لازمة… ما جربهاش أصلًا 🙃", tone: "funny" },
+    { t: "اللي بيقول مش محتاج {thing}… ما جربهوش أصلًا 🙃", tone: "funny" },
     { t: "٩ من ١٠ بيختاروا {thing2} ويفضلوا زعلانين… متبقاش رقم ١٠ 😬", tone: "funny" },
     { t: "متبعتش {thing} قبل ما تشوف الفيديو للآخر 👀", tone: "funny" },
     { t: "الناس بتشتري {thing} وبتنسى أهم حاجة… إحنا مش بنساها 😌", tone: "funny" },
     { t: "واحد سألني: إيه أحلى {thing2}؟ قولتله اتفرج وانت هتعرف 👇", tone: "funny" },
-    { t: "{audNom} قالت «متجيبليش حاجة»… وانت عارف إن ده مش كلام جد 🤭", tone: "funny", aud: 1 },
-    { t: "خدت قرار السنة: هبقى الشخص اللي بيجيب {thing} الحلوة 😎", tone: "funny" },
-    { t: "لو {thing} دي مش هتكسف حد… أنا مش عارف إيه اللي هيكسف 🤷", tone: "funny" },
-    { t: "الفرق بين {thing} عادية و{thing} بتاعتنا… تلات ثواني في الفيديو 👀", tone: "funny" },
-    { t: "بعتت {thing} لـ{audNom}… والرد كان صوت سكر زيادة 🍬", tone: "funny", aud: 1 },
+    { t: "«متجيبليش حاجة»… وانت عارف إن ده مش كلام جد 🤭", tone: "funny" },
+    { t: "خدت قرار السنة: هبقى الشخص اللي بيجيب أحلى {thing} 😎", tone: "funny" },
+    { t: "لو لسه مش مقتنع… خد لفة على الفيديو 🤷", tone: "funny" },
+    { t: "الفرق بين {thing} وأي حاجة تانية… تلات ثواني في الفيديو 👀", tone: "funny" },
+    { t: "بعتت {thing} {audL}… والرد كان صوت سكر زيادة 🍬", tone: "funny", aud: 1 },
     { t: "اللي بيشتري {thing} مستعجل… ده اللي بيلحق 😅", tone: "funny" },
 
     /* ---- رومانسي ---- */
-    { t: "جبت {audNom} {thing}… وأول ما شافتها سكتت 😍", tone: "love", aud: 1 },
-    { t: "مش كل {thing} بتقول بحبك… بس دي بتقولها من غير كلام ❤️", tone: "love" },
-    { t: "{audNom} مش عايزة كلام كتير… عايزة حاجة تفتكرك بيها 🤍", tone: "love", aud: 1 },
+    { t: "جبت {audL} {thing}… والوش اتغير من أول نظرة 😍", tone: "love", aud: 1 },
+    { t: "في حاجات بتقول بحبك من غير كلام… {thing} واحدة منها ❤️", tone: "love" },
+    { t: "مش عايزين كلام كتير… عايزين حاجة تفتكرك بيها 🤍", tone: "love" },
     { t: "أحلى هدية مش أغلى حاجة… أحلى هدية اللي بتفكرها بيك ✨", tone: "love" },
-    { t: "{thing} صغيرة… بس اللي جواها كبير أوي 🤍", tone: "love" },
+    { t: "حاجة صغيرة… بس اللي جواها كبير أوي 🤍", tone: "love" },
     { t: "لو بتحب حد بجد… هتعرف توصّله من غير كلام كتير 💌", tone: "love" },
-    { t: "{thing} دي مش هدية… دي رسالة مكتوبة بإيدك 💫", tone: "love" },
-    { t: "لحظة ما بتديهاش {thing}… بتفضل في دماغها سنين 🤍", tone: "love" },
+    { t: "{thing} مش مجرد حاجة… دي رسالة مكتوبة بإيدك 💫", tone: "love" },
+    { t: "لحظة ما بتديها {thing}… بتفضل في الدماغ سنين 🤍", tone: "love" },
 
     /* ---- فخم ---- */
     { t: "الفخامة مش في السعر… الفخامة في التفصيلة ✨", tone: "lux" },
-    { t: "{thing} شكلها بسيط… لحد ما تشوف التفاصيل 🤌", tone: "lux" },
+    { t: "{thing} {shakl} بسيط… لحد ما تشوف التفاصيل 🤌", tone: "lux" },
     { t: "التفصيلة اللي بتفرق… باينة من أول نظرة 👌", tone: "lux" },
-    { t: "{thing} بتفصيل على مزاجك… ومفيش منها اتنين زي بعض 💎", tone: "lux" },
-    { t: "في حاجات بتتكلم من غير صوت… {thing} واحدة منهم 🖤", tone: "lux" },
+    { t: "{thing} بتفصيل على مزاجك… ومفيش اتنين زي بعض 💎", tone: "lux" },
+    { t: "أحيانًا التفصيلة الصغيرة بتقول كل حاجة… {thing} مثال 🖤", tone: "lux" },
 
     /* ---- فان ---- */
     { t: "لو بتدور على {thing2} بجد… وصلت للمكان الصح 🔥", tone: "fan" },
@@ -113,28 +116,28 @@
 
     /* ---- هدايا ---- */
     { t: "كل سنة بتدور على هدية ومش لاقي؟ خلصت المشكلة 🎁", tone: "fan", cat: "gifts" },
-    { t: "هدية مش هتتكرر… {thing} بتفصيل على مزاجك 🎁", tone: "lux", cat: "gifts" },
-    { t: "{thing} دي بتوصل رسالة أحلى من أي كلام 📩", tone: "love", cat: "gifts" },
+    { t: "الهدية بتوصل رسالة أحلى من أي كلام 📩", tone: "love", cat: "gifts" },
     { t: "الهدية اللي بتفضل في الدماغ… مش اللي بتتكلف أكتر 🎁", tone: "funny", cat: "gifts" },
     { t: "بتدور على حاجة تقول «افتكرتك»؟ خلصت الحيرة 🎁", tone: "love", cat: "gifts" },
+    { t: "هدية بتفصيل على مزاجك… ومش هتلاقي زيها 🎁", tone: "lux", cat: "gifts" },
 
     /* ---- ملابس ---- */
-    { t: "{thing} دي هتقلب الأوتفيت بتاعك ١٨٠ درجة 🔥", tone: "fan", cat: "clothing" },
-    { t: "مش كل {thing} بتليق… دي بتليق على الكل 😎", tone: "funny", cat: "clothing" },
+    { t: "لو لبست {thing} مرة… الأوتفيت بيتغير ١٨٠ درجة 🔥", tone: "fan", cat: "clothing" },
+    { t: "أول ما تلبس {thing}… هتلاقي الناس بتسأل جبته منين 😎", tone: "funny", cat: "clothing" },
     { t: "لبسها مرة… وبعدين هتقولي فين أشتري تاني 👕", tone: "funny", cat: "clothing" },
-    { t: "{thing} مريحة، شكلها حلو، وبتتلبس كل يوم 🖤", tone: "lux", cat: "clothing" },
+    { t: "{thing} {merih} و{shakl} حلو… مش هتحتاج غيره 🖤", tone: "lux", cat: "clothing" },
     { t: "الشكل اللي بيفرق في صورة واحدة… {thing} 👌", tone: "lux", cat: "clothing" },
 
     /* ---- كابلز ---- */
     { t: "{thing} ليك وللي معاك… نفس التفصيلة، نفس الحكاية 💞", tone: "love", cat: "couples" },
-    { t: "ماتشينج مش لازم يبقى واضح… {thing} بتقولها بهدوء 💫", tone: "lux", cat: "couples" },
+    { t: "ماتشينج مش لازم يبقى واضح… التفصيلة الصغيرة بتقولها بهدوء 💫", tone: "lux", cat: "couples" },
     { t: "لما تلبسوا نفس الحاجة… الدنيا بتبقى أحلى شوية 💞", tone: "love", cat: "couples" },
 
     /* ---- مواقف ---- */
-    { t: "{occ} قرب… و{thing} دي أحلى من كلام كتير 🎂", tone: "love", occ: 1 },
+    { t: "{occ} قرب… والاختيار ده أحلى من كلام كتير 🎂", tone: "love", occ: 1 },
     { t: "مش عارف تجيب إيه في {occ}؟ خلصت الحيرة 🎁", tone: "fan", occ: 1 },
-    { t: "{occ} من غير {thing}؟ ناقصة حاجة ✨", tone: "lux", occ: 1 },
-    { t: "{thing} بلون {color}… وده اللي بيخليها تلفت النظر 👀", tone: "lux", color: 1 }
+    { t: "{occ} من غير {thing}… ناقص حاجة ✨", tone: "lux", occ: 1 },
+    { t: "{thing} بلون {color}… وده اللي بيلفت النظر 👀", tone: "lux", color: 1 }
   ];
 
   var TAGS = {
@@ -152,11 +155,11 @@
   var OCC_TAGS = { "عيد الميلاد": "عيد_ميلاد", "عيد الحب": "عيد_الحب", "الفرح": "فرح", "الخطوبة": "خطوبة", "التخرج": "تخرج", "رمضان": "رمضان", "العيد": "العيد", "الأنيفرسري": "انيفرسري", "عيد الأم": "عيد_الأم", "مولود جديد": "مولود_جديد" };
 
   var OPENERS = [
-    "شوف {thing} دي كده 👀",
+    "شوف {thing} {dem} كده 👀",
     "{thing} — التفصيلة اللي بتفرق ✨",
-    "وصلت {thing} اللي الكل بيسأل عليها 🔥",
-    "{thing} جديدة… ومش هتلاقيها غير هنا 🖤",
-    "خد لفة على {thing} دي 👇"
+    "وصلت {thing} اللي الكل بيسأل {anh} 🔥",
+    "{thing}… ومش هتلاقي {ziy} بسهولة 🖤",
+    "خد لفة على {thing} {dem} 👇"
   ];
   var LINE2 = [
     "لو بتدور على حاجة تفرق، دي هي 👌",
@@ -183,63 +186,60 @@
   /* ================= التحليل ================= */
   function analyse(raw, catPref) {
     var n = norm(raw);
-    var cat = catPref && catPref !== "auto" ? catPref : null;
 
-    if (!cat) {
-      for (var i = 0; i < ORDER.length; i++) {
-        var k = ORDER[i], words = PRODUCTS[k];
-        for (var j = 0; j < words.length; j++) {
-          if (has(n, words[j])) { cat = k; break; }
-        }
-        if (cat) break;
-      }
-    }
-    if (!cat) cat = "general";
+    /* أول منتج مذكور في النص هو صاحب الحكاية */
+    var best = null, bestPos = 1e9, bestCat = null;
+    ORDER.forEach(function (k) {
+      (PRODUCTS[k] || []).forEach(function (w) {
+        var p = n.indexOf(norm(w));
+        if (p >= 0 && p < bestPos) { bestPos = p; best = w; bestCat = k; }
+      });
+    });
 
-    /* المنتج */
-    var prod = null, pool = PRODUCTS[cat] || [];
-    for (var p = 0; p < pool.length; p++) {
-      if (has(n, pool[p])) { prod = pool[p]; break; }
+    var cat = (catPref && catPref !== "auto") ? catPref : (bestCat || "general");
+    if (cat === "general") cat = bestCat || "general";
+
+    var prod = best;
+    if (prod && bestCat !== cat) {
+      /* لو النوع متحدد يدوي، دوّر على أول منتج جوه النوع ده */
+      var inCat = (PRODUCTS[cat] || []).filter(function (w) { return has(n, w); });
+      if (inCat.length) prod = inCat[0];
     }
-    if (!prod) {
-      for (var q = 0; q < ORDER.length && !prod; q++) {
-        var pw = PRODUCTS[ORDER[q]];
-        for (var w = 0; w < pw.length; w++) { if (has(n, pw[w])) { prod = pw[w]; break; } }
-      }
-    }
+
     var bare = prod ? prod.replace(/^ال/, "") : null;
-    var thing = bare ? "ال" + bare : "الحاجة دي";
+    var thing = "الحاجة دي";
+    if (bare) {
+      var parts = bare.split(" ");
+      thing = parts.length > 1
+        ? parts[0] + " ال" + parts.slice(1).join(" ")
+        : "ال" + bare;
+    }
+    var fem = bare ? FEM.indexOf(parts0(bare)) !== -1 : false;
 
-    /* بديل */
     var alt = null;
     var others = (PRODUCTS[cat] || []).filter(function (x) { return x !== prod; });
     if (others.length) alt = "ال" + others[0].replace(/^ال/, "");
     if (!alt) alt = "الحاجة التانية";
 
-    /* الجمهور */
     var aud = null;
-    for (var a = 0; a < AUD.length; a++) {
+    for (var a = 0; a < AUD.length && !aud; a++) {
       for (var b = 0; b < AUD[a].k.length; b++) {
         if (has(n, AUD[a].k[b])) { aud = AUD[a].nom; break; }
       }
-      if (aud) break;
     }
 
-    /* لون */
     var color = null;
     for (var c = 0; c < COLORS.length; c++) { if (has(n, COLORS[c])) { color = COLORS[c]; break; } }
 
-    /* مناسبة */
     var occ = null;
-    for (var o = 0; o < OCC.length; o++) {
+    for (var o = 0; o < OCC.length && !occ; o++) {
       for (var oo = 0; oo < OCC[o].k.length; oo++) { if (has(n, OCC[o].k[oo])) { occ = OCC[o].d; break; } }
-      if (occ) break;
     }
 
     var custom = has(n, "تفصيل") || has(n, "مخصص") || has(n, "اسم") || has(n, "نقش") || has(n, "كتابه");
 
     return {
-      raw: raw, cat: cat, thing: thing, thing2: alt, bare: bare || "حاجة",
+      raw: raw, cat: cat, thing: thing, thing2: alt, bare: bare || "حاجة", fem: fem,
       aud: aud, color: color, occ: occ, custom: custom
     };
   }
@@ -249,6 +249,12 @@
       .replace(/\{thing\}/g, ctx.thing)
       .replace(/\{thing2\}/g, ctx.thing2)
       .replace(/\{audNom\}/g, ctx.aud || "حبايبك")
+      .replace(/\{audL\}/g, ctx.aud ? "ل" + ctx.aud : "لحبايبك")
+      .replace(/\{dem\}/g, ctx.fem ? "دي" : "ده")
+      .replace(/\{shakl\}/g, ctx.fem ? "شكلها" : "شكله")
+      .replace(/\{merih\}/g, ctx.fem ? "مريحة" : "مريح")
+      .replace(/\{anh\}/g, ctx.fem ? "عنها" : "عنه")
+      .replace(/\{ziy\}/g, ctx.fem ? "زيها" : "زيه")
       .replace(/\{color\}/g, ctx.color || "بيج")
       .replace(/\{occ\}/g, ctx.occ || "المناسبة");
   }
@@ -261,7 +267,10 @@
   }
 
   function makeHooks(ctx, tone) {
-    var pool = TEMPLATES.filter(function (t) { return usable(t, ctx); });
+    var pool = TEMPLATES.filter(function (t) {
+      if (!usable(t, ctx)) return false;
+      return !t.cat || t.cat === ctx.cat;
+    });
     var catPool = pool.filter(function (t) { return t.cat && t.cat === ctx.cat; });
     var rest = pool.filter(function (t) { return !t.cat; });
 
@@ -279,7 +288,6 @@
     var take = function (arr, k) {
       shuffle(arr).forEach(function (t) { if (chosen.length < k && chosen.indexOf(t) === -1) chosen.push(t); });
     };
-    /* توزيع: ٢ رخمة، ١ رومانسي، ١ فخم، ١ فان + حاجة من التخصص */
     take(catPool, 1);
     take(pool.filter(function (t) { return t.tone === "funny"; }), 2);
     take(pool.filter(function (t) { return t.tone === "love"; }), 3);
@@ -293,15 +301,31 @@
 
   function makeTags(ctx, plat) {
     var reachPool = TAGS.reach[plat] || TAGS.reach.both;
-    var reach = [rnd(reachPool)];
-    var eg = shuffle(TAGS.eg).slice(0, 1);
+    var reach = rnd(reachPool);
+    var egPool = TAGS.eg.filter(function (t) {
+      if (plat === "tiktok") return t.indexOf("فيسبوك") === -1;
+      if (plat === "facebook") return t.indexOf("تيك_توك") === -1;
+      return true;
+    });
+    var eg = shuffle(egPool).slice(0, 1);
+
     var nichePool = (TAGS[ctx.cat] || TAGS.general).slice();
+    if (ctx.aud === "البنات") nichePool = nichePool.filter(function (t) { return t !== "ملابس_رجالي"; });
+    if (ctx.aud === "الرجالة") nichePool = nichePool.filter(function (t) { return t !== "ملابس_بنات"; });
+    if (["حبيبتك", "مراتك", "خطيبتك", "البنات", "أختك", "مامتك"].indexOf(ctx.aud) !== -1) {
+      nichePool = nichePool.filter(function (t) { return t !== "هدايا_رجال"; });
+    }
+    if (["جوزك", "حبيبك", "خطيبك", "الرجالة", "أخوك", "باباك"].indexOf(ctx.aud) !== -1) {
+      nichePool = nichePool.filter(function (t) { return t !== "هدايا_بنات"; });
+    }
     if (ctx.occ && OCC_TAGS[ctx.occ]) nichePool.unshift(OCC_TAGS[ctx.occ]);
+    if (ctx.bare && ctx.bare.length > 2 && ctx.bare.length < 14 && ctx.bare !== "حاجة") {
+      nichePool.unshift(ctx.bare.replace(/\s+/g, "_"));
+    }
     if (ctx.cat === "gifts" && ctx.custom) nichePool.unshift("تفصيل_اسم");
 
     var niche = [];
     shuffle(nichePool).forEach(function (t) { if (niche.length < 3) niche.push(t); });
-    shuffle(TAGS.eg).forEach(function (t) { if (niche.length < 3 && niche.indexOf(t) === -1) niche.push(t); });
 
     var all = [], seen = {};
     var push = function (tag, tier) {
@@ -309,10 +333,11 @@
       seen[tag] = 1;
       all.push({ tag: "#" + tag, tier: tier });
     };
-    reach.forEach(function (t) { push(t, "reach"); });
+    push(reach, "reach");
     eg.forEach(function (t) { push(t, "eg"); });
     niche.forEach(function (t) { push(t, "niche"); });
-    shuffle(TAGS.eg).forEach(function (t) { if (all.length < 5) push(t, "eg"); });
+    shuffle(nichePool).forEach(function (t) { if (all.length < 5) push(t, "niche"); });
+    shuffle(egPool).forEach(function (t) { if (all.length < 5) push(t, "eg"); });
     return all.slice(0, 5);
   }
 
@@ -324,7 +349,7 @@
     var tiktok = l1 + "\n" + l2 + "\n" + cta + "\n" + tagLine;
 
     var f1 = fill(rnd(FB_OPEN), ctx);
-    var f2 = ctx.occ ? "خليها في " + ctx.occ + "، وهتفرق أكتر 🎁" : (ctx.aud ? "حاجة بسيطة بتفضل في الدماغ 🤍" : "شوف التفاصيل في الفيديو 👇");
+    var f2 = ctx.occ ? "خليها في " + ctx.occ + "، وهتفرق أكتر 🎁" : "حاجة بسيطة بتفضل في الدماغ 🤍";
     var fbTags = tags.slice(0, 3).map(function (t) { return t.tag; }).join(" ");
     var facebook = f1 + "\n" + f2 + "\n" + rnd(FB_Q) + "\n" + fbTags;
 
@@ -347,6 +372,7 @@
 
   function toast(msg) {
     var el = $("#toast");
+    if (!el) return;
     el.textContent = msg;
     el.classList.add("is-on");
     clearTimeout(el._t);
@@ -368,14 +394,15 @@
   }
 
   function updateCount() {
-    var n = descEl.value.length;
-    countEl.textContent = ar(n) + " / " + ar(400);
+    if (!descEl || !countEl) return;
+    countEl.textContent = ar(descEl.value.length) + " من " + ar(400);
   }
 
-  descEl.addEventListener("input", updateCount);
-  updateCount();
+  if (descEl) {
+    descEl.addEventListener("input", updateCount);
+    updateCount();
+  }
 
-  /* شرائح */
   function wireChips(sel, key) {
     $$(sel + " .chip").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -389,7 +416,6 @@
   wireChips("#toneChips", "tone");
   wireChips("#platChips", "plat");
 
-  /* توليد */
   function generate() {
     var raw = descEl.value.trim();
     if (raw.length < 4) { toast("اكتب وصف بسيط الأول ✍️"); descEl.focus(); return; }
@@ -403,16 +429,12 @@
     render(state.last);
     save(state.last);
     resultsEl.hidden = false;
-    resultsEl.style.animation = "none";
-    void resultsEl.offsetWidth;
-    resultsEl.style.animation = "";
     if (window.innerWidth < 760) {
       setTimeout(function () { resultsEl.scrollIntoView({ behavior: "smooth", block: "start" }); }, 60);
     }
   }
 
   function render(d) {
-    /* هوكات */
     var ol = $("#hookList");
     ol.innerHTML = d.hooks.map(function (h, i) {
       return '<li class="hook" style="animation:rise .35s ease both;animation-delay:' + (i * 55) + 'ms">' +
@@ -423,14 +445,12 @@
         '</button></li>';
     }).join("");
 
-    /* هاشتاجات */
     var tl = $("#tagList");
     var label = { reach: "ريتش", eg: "مصر", niche: "تخصص" };
     tl.innerHTML = d.tags.map(function (t) {
       return '<button class="tag" data-tier="' + t.tier + '" data-copy-tag="' + esc(t.tag) + '"><b>' + esc(t.tag) + '</b><small>' + label[t.tier] + '</small></button>';
     }).join("");
 
-    /* وصف */
     var cl = $("#capList");
     cl.innerHTML =
       '<div class="cap"><div class="caphead"><span><i class="pill-ico tt">♪</i> تيك توك</span>' +
@@ -441,7 +461,6 @@
       '<p class="captext">' + esc(d.caps.facebook) + '</p></div>';
   }
 
-  /* نسخ */
   document.addEventListener("click", function (e) {
     var t = e.target.closest("[data-copy-hook],[data-copy-tag],[data-copy-cap],[data-copy],#go,#again,#copyAll,#clearSaved");
     if (!t) return;
@@ -481,7 +500,6 @@
     }
   });
 
-  /* تنقل */
   $$(".dockbtn").forEach(function (b) {
     b.addEventListener("click", function () {
       $$(".dockbtn").forEach(function (x) { x.classList.remove("is-on"); });
@@ -493,9 +511,10 @@
     });
   });
 
-  /* أمثلة */
   function renderExamples() {
-    $("#exList").innerHTML = EXAMPLES.map(function (ex, i) {
+    var box = $("#exList");
+    if (!box) return;
+    box.innerHTML = EXAMPLES.map(function (ex, i) {
       return '<button class="ex" data-ex="' + i + '"><span class="exk">' + esc(ex.k) + '</span>' +
         '<span class="exv">' + esc(ex.v) + '</span></button>';
     }).join("");
@@ -517,7 +536,6 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  /* محفوظات */
   function load() {
     try { return JSON.parse(localStorage.getItem("qafsha.v1") || "[]"); } catch (e) { return []; }
   }
@@ -531,6 +549,7 @@
   function renderSaved() {
     var arr = load();
     var box = $("#savedList");
+    if (!box) return;
     if (!arr.length) {
       box.innerHTML = '<p class="psub">لسه مفيش حاجة محفوظة. اعمل أول قفشة وهيظهر هنا.</p>';
       return;
@@ -560,10 +579,16 @@
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
 
-  /* اختصار */
-  descEl.addEventListener("keydown", function (e) {
-    if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); generate(); }
-  });
+  if (descEl) {
+    descEl.addEventListener("keydown", function (e) {
+      if ((e.ctrlKey || e.metaKey) && e.key === "Enter") { e.preventDefault(); generate(); }
+    });
+  }
 
   renderSaved();
+
+  /* للاختبار الداخلي */
+  (typeof window !== "undefined" ? window : globalThis).__qafsha = {
+    analyse: analyse, makeHooks: makeHooks, makeTags: makeTags, makeCaptions: makeCaptions
+  };
 })();
