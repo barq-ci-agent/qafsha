@@ -330,6 +330,8 @@
     if (nichePool.indexOf("دلاية_اسم") !== -1) {
       nichePool = nichePool.filter(function (t) { return t !== "تفصيل_اسم"; });
     }
+    /* متجيبش تاج منتج تاني غير اللي في الوصف */
+    if (ctx.bare !== "دلاية") nichePool = nichePool.filter(function (t) { return t !== "دلاية_اسم"; });
 
     var niche = [];
     shuffle(nichePool).forEach(function (t) { if (niche.length < 3) niche.push(t); });
