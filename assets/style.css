@@ -136,6 +136,7 @@ textarea:focus{
 .d1{background:var(--coral)}
 .d2{background:var(--mint)}
 .d3{background:var(--sun)}
+.d4{background:#5B8DEF}
 .mini{
   font-size:12.5px;color:var(--ink2);background:#F4EADC;border-radius:999px;
   padding:6px 13px;transition:background .15s,color .15s;white-space:nowrap;
@@ -161,6 +162,11 @@ textarea:focus{
 }
 .hcopy:hover{background:#FFE7DC;color:var(--coral-d)}
 .hcopy svg{width:16px;height:16px;fill:currentColor}
+
+.shots{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.shot{display:flex;gap:11px;align-items:flex-start;background:#F6F8FF;border:1px solid rgba(91,141,239,.18);border-radius:var(--r-sm);padding:12px 14px}
+.snum{flex:0 0 auto;width:24px;height:24px;border-radius:8px;background:#5B8DEF;color:#fff;display:grid;place-items:center;font-size:12px;font-weight:700;margin-top:2px}
+.stext{flex:1;font-size:15px;line-height:1.85;word-break:break-word}
 
 .tags{display:flex;flex-wrap:wrap;gap:9px}
 .tag{

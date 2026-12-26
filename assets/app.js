@@ -72,73 +72,9 @@
     { k: ["مولود", "بيبي شور"], d: "مولود جديد" }
   ];
 
-  /* ================= قوالب الهوكات ================= */
-  var TEMPLATES = [
-    /* ---- رخمة ---- */
-    { t: "لو حد شاف {thing} ومش عاجبته… يبقى المشكلة مش فيك 😅", tone: "funny" },
-    { t: "أي حد يشوف {thing} هيسألك: إنت جبتها منين؟ 🤨", tone: "funny" },
-    { t: "أنا مش بعمل إعلان… أنا بعمل مصلحة ليك 🤝", tone: "funny" },
-    { t: "اللي بيقول مش محتاج {thing}… ما جربهوش أصلًا 🙃", tone: "funny" },
-    { t: "٩ من ١٠ بيختاروا {thing2} ويفضلوا زعلانين… متبقاش رقم ١٠ 😬", tone: "funny" },
-    { t: "متبعتش {thing} قبل ما تشوف الفيديو للآخر 👀", tone: "funny" },
-    { t: "الناس بتشتري {thing} وبتنسى أهم حاجة… إحنا مش بنساها 😌", tone: "funny" },
-    { t: "واحد سألني: إيه أحلى {thing2}؟ قولتله اتفرج وانت هتعرف 👇", tone: "funny" },
-    { t: "«متجيبليش حاجة»… وانت عارف إن ده مش كلام جد 🤭", tone: "funny" },
-    { t: "خدت قرار السنة: هبقى الشخص اللي بيجيب أحلى {thing} 😎", tone: "funny" },
-    { t: "لو لسه مش مقتنع… خد لفة على الفيديو 🤷", tone: "funny" },
-    { t: "الفرق بين {thing} وأي حاجة تانية… تلات ثواني في الفيديو 👀", tone: "funny" },
-    { t: "بعتت {thing} {audL}… والرد كان صوت سكر زيادة 🍬", tone: "funny", aud: 1 },
-    { t: "اللي بيشتري {thing} مستعجل… ده اللي بيلحق 😅", tone: "funny" },
-
-    /* ---- رومانسي ---- */
-    { t: "جبت {audL} {thing}… والوش اتغير من أول نظرة 😍", tone: "love", aud: 1 },
-    { t: "في حاجات بتقول بحبك من غير كلام… و{thing} أولها ❤️", tone: "love" },
-    { t: "مش عايزين كلام كتير… عايزين حاجة تفتكرك بيها 🤍", tone: "love" },
-    { t: "أحلى هدية مش أغلى حاجة… أحلى هدية اللي بتفكرها بيك ✨", tone: "love" },
-    { t: "حاجة صغيرة… بس اللي جواها كبير أوي 🤍", tone: "love" },
-    { t: "لو بتحب حد بجد… هتعرف توصّله من غير كلام كتير 💌", tone: "love" },
-    { t: "{thing} مش مجرد حاجة… دي رسالة مكتوبة بإيدك 💫", tone: "love" },
-    { t: "لحظة ما بتديها {thing}… بتفضل في الدماغ سنين 🤍", tone: "love" },
-
-    /* ---- فخم ---- */
-    { t: "الفخامة مش في السعر… الفخامة في التفصيلة ✨", tone: "lux" },
-    { t: "{thing} {shakl} بسيط… لحد ما تشوف التفاصيل 🤌", tone: "lux" },
-    { t: "التفصيلة اللي بتفرق… باينة من أول نظرة 👌", tone: "lux" },
-    { t: "{thing} بتفصيل على مزاجك… ومفيش اتنين زي بعض 💎", tone: "lux" },
-    { t: "أحيانًا التفصيلة الصغيرة بتقول كل حاجة… {thing} مثال 🖤", tone: "lux" },
-
-    /* ---- فان ---- */
-    { t: "لو بتدور على {thing2} بجد… وصلت للمكان الصح 🔥", tone: "fan" },
-    { t: "{thing}… شوف بنفسك وأنا مش هقولك تاني 👇", tone: "fan" },
-    { t: "الفيديو ده هيوفر عليك ساعة بحث ⏱️", tone: "fan" },
-    { t: "أول مرة أشوف {thing} بالشكل ده 🔥", tone: "fan" },
-    { t: "احفظ الفيديو… هتحتاجه قريب 📌", tone: "fan" },
-
-    /* ---- هدايا ---- */
-    { t: "كل سنة بتدور على هدية ومش لاقي؟ خلصت المشكلة 🎁", tone: "fan", cat: "gifts" },
-    { t: "الهدية بتوصل رسالة أحلى من أي كلام 📩", tone: "love", cat: "gifts" },
-    { t: "الهدية اللي بتفضل في الدماغ… مش اللي بتتكلف أكتر 🎁", tone: "funny", cat: "gifts" },
-    { t: "بتدور على حاجة تقول «افتكرتك»؟ خلصت الحيرة 🎁", tone: "love", cat: "gifts" },
-    { t: "هدية بتفصيل على مزاجك… ومش هتلاقي {ziy} 🎁", tone: "lux", cat: "gifts" },
-
-    /* ---- ملابس ---- */
-    { t: "لو لبست {thing} مرة… الأوتفيت بيتغير ١٨٠ درجة 🔥", tone: "fan", cat: "clothing" },
-    { t: "أول ما تلبس {thing}… هتلاقي الناس بتسأل جبته منين 😎", tone: "funny", cat: "clothing" },
-    { t: "لبسها مرة… وبعدين هتقولي فين أشتري تاني 👕", tone: "funny", cat: "clothing" },
-    { t: "{thing} {merih} و{shakl} حلو… مش هتحتاج غيره 🖤", tone: "lux", cat: "clothing" },
-    { t: "الشكل اللي بيفرق في صورة واحدة… {thing} 👌", tone: "lux", cat: "clothing" },
-
-    /* ---- كابلز ---- */
-    { t: "{thing} ليك وللي معاك… نفس التفصيلة، نفس الحكاية 💞", tone: "love", cat: "couples" },
-    { t: "ماتشينج مش لازم يبقى واضح… التفصيلة الصغيرة بتقولها بهدوء 💫", tone: "lux", cat: "couples" },
-    { t: "لما تلبسوا نفس الحاجة… الدنيا بتبقى أحلى شوية 💞", tone: "love", cat: "couples" },
-
-    /* ---- مواقف ---- */
-    { t: "{occ} قرب… والاختيار ده أحلى من كلام كتير 🎂", tone: "love", occ: 1 },
-    { t: "مش عارف تجيب إيه في {occ}؟ خلصت الحيرة 🎁", tone: "fan", occ: 1 },
-    { t: "{occ} من غير {thing}… ناقص حاجة ✨", tone: "lux", occ: 1 },
-    { t: "{thing} بلون {color}… وده اللي بيلفت النظر 👀", tone: "lux", color: 1 }
-  ];
+  /* ================= مكتبة الهوكات (ملف داتا منفصل) ================= */
+  var HOOKS = (typeof window !== "undefined" && window.QAFSHA_HOOKS) || [];
+  var SHOTS = (typeof window !== "undefined" && window.QAFSHA_SHOTS) || { any: [] };
 
   var TAGS = {
     reach: { tiktok: ["fyp", "foryou", "foryoupage"], facebook: ["viral", "explore"], both: ["fyp", "explore"] },
@@ -242,9 +178,17 @@
 
     var custom = has(n, "تفصيل") || has(n, "مخصص") || has(n, "اسم") || has(n, "نقش") || has(n, "كتابه");
 
+    var price = null;
+    var pm = String(raw).match(/([٠-٩0-9][٠-٩0-9.,]*)\s*(?:جنيه|جنية|ج\.م|جنيهًا|EGP)/);
+    if (pm) {
+      price = pm[1].replace(/[٠-٩]/g, function (d) { return "٠١٢٣٤٥٦٧٨٩".indexOf(d); }).replace(/[.,]$/, "");
+      if (!price || price === "0") price = null;
+      else price = price.replace(/\d/g, function (d) { return "٠١٢٣٤٥٦٧٨٩"[+d]; });
+    }
+
     return {
       raw: raw, cat: cat, thing: thing, thing2: alt, bare: bare || "حاجة", fem: fem,
-      aud: aud, color: color, occ: occ, custom: custom
+      aud: aud, color: color, occ: occ, custom: custom, price: price
     };
   }
 
@@ -259,48 +203,60 @@
       .replace(/\{merih\}/g, ctx.fem ? "مريحة" : "مريح")
       .replace(/\{anh\}/g, ctx.fem ? "عنها" : "عنه")
       .replace(/\{ziy\}/g, ctx.fem ? "زيها" : "زيه")
+      .replace(/\{price\}/g, ctx.price || "")
       .replace(/\{color\}/g, ctx.color || "بيج")
       .replace(/\{occ\}/g, ctx.occ || "المناسبة");
   }
 
-  function usable(tpl, ctx) {
-    if (tpl.aud && !ctx.aud) return false;
-    if (tpl.occ && !ctx.occ) return false;
-    if (tpl.color && !ctx.color) return false;
+  function usable(h, ctx) {
+    if (h.need === "price" && !ctx.price) return false;
+    if (h.need === "occ" && !ctx.occ) return false;
+    if (h.need === "aud" && !ctx.aud) return false;
+    if (h.cat && h.cat !== "any" && h.cat !== ctx.cat) return false;
     return true;
   }
 
+  /* الأنماط اللي كسبت فعلاً في الفيديوهات المصرية: السعر، اللعبة، ورا الكواليس، التحذير */
+  var PRIORITY = ["price", "game", "bts", "warn"];
+
   function makeHooks(ctx, tone) {
-    var pool = TEMPLATES.filter(function (t) {
-      if (!usable(t, ctx)) return false;
-      return !t.cat || t.cat === ctx.cat;
-    });
-    var catPool = pool.filter(function (t) { return t.cat && t.cat === ctx.cat; });
-    var rest = pool.filter(function (t) { return !t.cat; });
+    var pool = HOOKS.filter(function (h) { return usable(h, ctx); });
+    if (!pool.length) return [];
 
-    if (tone !== "mix") {
-      var toned = pool.filter(function (t) { return t.tone === tone; });
-      var tonedCat = toned.filter(function (t) { return t.cat && t.cat === ctx.cat; });
-      var out = [];
-      shuffle(tonedCat).slice(0, 2).forEach(function (t) { out.push(t); });
-      shuffle(toned).forEach(function (t) { if (out.length < 5 && out.indexOf(t) === -1) out.push(t); });
-      shuffle(pool).forEach(function (t) { if (out.length < 5 && out.indexOf(t) === -1) out.push(t); });
-      return out.slice(0, 5).map(function (t) { return fill(t.t, ctx); });
-    }
-
-    var chosen = [];
-    var take = function (arr, k) {
-      shuffle(arr).forEach(function (t) { if (chosen.length < k && chosen.indexOf(t) === -1) chosen.push(t); });
+    var chosen = [], usedPat = {};
+    var pickFrom = function (arr) {
+      for (var i = 0; i < arr.length; i++) {
+        if (chosen.indexOf(arr[i]) === -1 && !usedPat[arr[i].pat]) { chosen.push(arr[i]); usedPat[arr[i].pat] = 1; return true; }
+      }
+      return false;
     };
-    take(catPool, 1);
-    take(pool.filter(function (t) { return t.tone === "funny"; }), 2);
-    take(pool.filter(function (t) { return t.tone === "love"; }), 3);
-    take(pool.filter(function (t) { return t.tone === "lux"; }), 4);
-    take(pool.filter(function (t) { return t.tone === "fan"; }), 5);
-    take(rest, 5);
-    take(pool, 5);
 
-    return chosen.slice(0, 5).map(function (t) { return fill(t.t, ctx); });
+    PRIORITY.forEach(function (p) {
+      if (chosen.length >= 4) return;
+      var c = pool.filter(function (h) { return h.pat === p && (tone === "mix" || h.tone === tone); });
+      if (c.length) pickFrom(shuffle(c));
+    });
+
+    /* كمل لحد ٥ بنبرات ونمط مختلف */
+    var toned = tone === "mix" ? shuffle(pool) : shuffle(pool.filter(function (h) { return h.tone === tone; }));
+    var rest = toned.concat(shuffle(pool));
+    for (var i = 0; i < rest.length && chosen.length < 5; i++) {
+      if (chosen.indexOf(rest[i]) === -1 && !usedPat[rest[i].pat]) { chosen.push(rest[i]); usedPat[rest[i].pat] = 1; }
+    }
+    for (var j = 0; j < rest.length && chosen.length < 5; j++) {
+      if (chosen.indexOf(rest[j]) === -1) chosen.push(rest[j]);
+    }
+    return chosen.slice(0, 5).map(function (h) { return fill(h.t, ctx); });
+  }
+
+  function makeShots(ctx) {
+    var base = (SHOTS[ctx.cat] || []).slice();
+    var gen = (SHOTS.any || []).slice();
+    var out = [];
+    shuffle(base).forEach(function (s) { if (out.length < 2) out.push(fill(s, ctx)); });
+    shuffle(gen).forEach(function (s) { if (out.length < 3) out.push(fill(s, ctx)); });
+    shuffle(base.concat(gen)).forEach(function (s) { if (out.length < 3) out.push(fill(s, ctx)); });
+    return out.slice(0, 3);
   }
 
   function makeTags(ctx, plat) {
@@ -434,8 +390,9 @@
     var hooks = makeHooks(ctx, state.tone);
     var tags = makeTags(ctx, state.plat);
     var caps = makeCaptions(ctx, tags, state.plat);
+    var shots = makeShots(ctx);
 
-    state.last = { ctx: ctx, hooks: hooks, tags: tags, caps: caps, input: raw, ts: Date.now() };
+    state.last = { ctx: ctx, hooks: hooks, shots: shots, tags: tags, caps: caps, input: raw, ts: Date.now() };
     render(state.last);
     save(state.last);
     resultsEl.hidden = false;
@@ -454,6 +411,13 @@
         '<svg viewBox="0 0 24 24"><path d="M9 2h9a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-2v-2h2V4H9v2H7V4a2 2 0 0 1 2-2Zm-3 6h9a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2Zm0 2v10h9V10H6Z"/></svg>' +
         '</button></li>';
     }).join("");
+
+    var sl = $("#shotList");
+    if (sl) {
+      sl.innerHTML = (d.shots || []).map(function (x, i) {
+        return '<li class="shot"><span class="snum">' + ar(i + 1) + '</span><span class="stext">' + esc(x) + '</span></li>';
+      }).join("");
+    }
 
     var tl = $("#tagList");
     var label = { reach: "ريتش", eg: "مصر", niche: "تخصص" };
@@ -488,6 +452,9 @@
     if (t.dataset.copy === "hooks" && state.last) {
       copy(state.last.hooks.map(function (h, i) { return ar(i + 1) + ". " + h; }).join("\n"), "الخمسة اتنسخوا ✅"); return;
     }
+    if (t.dataset.copy === "shots" && state.last) {
+      copy(state.last.shots.map(function (x, i) { return ar(i + 1) + ". " + x; }).join("\n"), "اللقطات اتنسخت ✅"); return;
+    }
     if (t.dataset.copy === "tags" && state.last) {
       copy(state.last.tags.map(function (x) { return x.tag; }).join(" "), "الهاشتاجات اتنسخوا ✅"); return;
     }
@@ -498,6 +465,7 @@
       var d = state.last;
       var block =
         "الهوكات:\n" + d.hooks.map(function (h, i) { return ar(i + 1) + ". " + h; }).join("\n") +
+        "\n\nاللقطات:\n" + (d.shots || []).map(function (x, i) { return ar(i + 1) + ". " + x; }).join("\n") +
         "\n\nالهاشتاجات:\n" + d.tags.map(function (x) { return x.tag; }).join(" ") +
         "\n\nتيك توك:\n" + d.caps.tiktok +
         "\n\nفيسبوك:\n" + d.caps.facebook;
@@ -611,6 +579,6 @@
 
   /* للاختبار الداخلي */
   (typeof window !== "undefined" ? window : globalThis).__qafsha = {
-    analyse: analyse, makeHooks: makeHooks, makeTags: makeTags, makeCaptions: makeCaptions
+    analyse: analyse, makeHooks: makeHooks, makeShots: makeShots, makeTags: makeTags, makeCaptions: makeCaptions
   };
 })();
